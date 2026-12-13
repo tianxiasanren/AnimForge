@@ -1,0 +1,13 @@
+{
+  "name": "@animforge/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "../../dist/packages/mcp/src/index.js",
+  "types": "../../dist/packages/mcp/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "../../dist/packages/mcp/src/index.d.ts",
+      "default": "../../dist/packages/mcp/src/index.js"
+    }
+  }
+}

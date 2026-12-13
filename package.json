@@ -1,0 +1,43 @@
+{
+  "name": "animforge",
+  "version": "0.9.0",
+  "private": true,
+  "license": "MIT",
+  "description": "AI-native 2D animation software with an MCP interface",
+  "workspaces": [
+    "packages/core",
+    "packages/render",
+    "packages/mcp",
+    "packages/cli"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx packages/cli/src/index.ts --stdio",
+    "test": "node tests/story.mjs",
+    "start": "node dist/packages/cli/src/index.js --stdio",
+    "test:e2e": "node tests/e2e.mjs .",
+    "test:character": "node tests/character.mjs .",
+    "test:acting": "node tests/acting.mjs",
+    "test:advanced": "node tests/advanced.mjs",
+    "test:mesh": "node tests/mesh.mjs",
+    "test:all": "node tests/story.mjs && node tests/e2e.mjs && node tests/character.mjs && node tests/acting.mjs && node tests/physics.mjs && node tests/advanced.mjs && node tests/mesh.mjs",
+    "test:story": "node tests/story.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "matter-js": "^0.20.0",
+    "skia-canvas": "^4.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.19.8",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

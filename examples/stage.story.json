@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1, "fps": 24, "durationFrames": 72,
+  "scenes": [
+    {"id":"garden","groundY":420,
+      "background":[{"kind":"rect","x":0,"y":0,"w":960,"h":540,"fill":"#b7d9ec"}],
+      "midground":[{"kind":"rect","x":-300,"y":420,"w":1600,"h":350,"fill":"#85b994"}],
+      "foreground":[{"kind":"ellipse","x":10,"y":500,"w":180,"h":70,"fill":"#367476"}]},
+    {"id":"meadow","groundY":430,
+      "background":[{"kind":"rect","x":0,"y":0,"w":960,"h":540,"fill":"#f6df9a"}],
+      "foreground":[{"kind":"rect","x":-300,"y":430,"w":1600,"h":300,"fill":"#84aa7a"}]}
+  ],
+  "props":[{"id":"parcel","kind":"rect","w":40,"h":20,"x":280,"y":410,"fill":"#ee5544","scale":1.5}],
+  "shots":[
+    {"id":"A","scene":"garden","camera":"wide","range":[0,24],
+      "events":[{"id":"move","actor":"<A>","action":"walk","range":[0,24],"params":{"dx":90}}],
+      "cues":[{"id":"take","action":"pickUp","actor":"<A>","prop":"parcel","frame":4,"duration":5,"offsetX":45,"offsetY":-80}]},
+    {"id":"B","scene":"garden","camera":"close","range":[24,48],
+      "events":[{"id":"glance","actor":"<A>","action":"look","range":[30,48],"params":{"direction":"right"}}],
+      "cues":[{"id":"give","action":"pass","prop":"parcel","actor":"<A>","toActor":"<B>","frame":34,"duration":6,"offsetX":-50,"offsetY":-100}]},
+    {"id":"C","scene":"meadow","camera":"medium","range":[48,72],"events":[],
+      "cues":[{"id":"down","action":"putDown","actor":"<B>","prop":"parcel","frame":52,"duration":5,"x":740,"rotation":90}]}
+  ]
+}

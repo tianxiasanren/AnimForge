@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "project": "<先调用 anim.project 的 create 获取工程句柄>",
+  "expectVersion": 0,
+  "atomic": true,
+  "ops": [
+    ["layer.add", { "name": "Ball" }, { "as": "$L" }],
+    ["shape.addEllipse", { "layer": "$L", "frame": 0, "x": 120, "y": 40, "rx": 40, "ry": 40, "fill": "#e74c3c" }, { "as": "$B" }],
+    ["keyframe.set", { "element": "$B", "frame": 0, "transform": { "y": 40 } }],
+    ["keyframe.set", { "element": "$B", "frame": 15, "transform": { "y": 240 }, "easing": "easeIn" }],
+    ["keyframe.set", { "element": "$B", "frame": 30, "transform": { "y": 40 }, "easing": "bounceOut" }],
+    ["render.video", { "range": [0, 30], "format": "mp4", "path": "out/bounce.mp4", "crf": 18 }, { "as": "$job" }],
+    ["render.status", { "task": "$job" }]
+  ]
+}
